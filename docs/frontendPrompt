@@ -1,0 +1,72 @@
+Build a simple React (web or React Native) app that displays a child development questionnaire based on age group.
+
+---
+
+### Goals:
+
+1. Allow the user to “log in” with:
+   - First Name
+   - Last Name
+   - Birth Date (use this to calculate age in months)
+2. Determine the child’s age in months and load questions from a CSV file grouped by age ranges.
+3. Display a set of screening questions dynamically based on the child’s age group.
+4. Let the user answer the questions (yes/no, multiple choice, etc.)
+5. Save the child’s profile and their responses **locally** (e.g., browser localStorage or mobile SQLite).
+6. No backend or server needed — this is a prototype.
+7. UI should be simple, mobile-friendly, and clean. Use a green/white color scheme.
+
+---
+
+### Input Format:
+
+The questionnaire is provided in a CSV file structured like this:
+
+age_group,category,question_id,question_text,answer_type
+0-6,Health,q1,Does the child have a fever?,boolean
+0-6,Development,q2,Can the child lift their head?,boolean
+6-12,Nutrition,q3,Does the child eat semi-solid food?,boolean
+
+
+---
+
+### Behavior:
+
+- After login, calculate the age in **months**.
+- Parse the CSV and filter only the rows for the relevant age group.
+- Render all questions from that age group in the UI.
+- For now, answer types are only `boolean` (yes/no switches).
+- After completion, show a confirmation and save both:
+  - Child’s profile (name, birthday, age group)
+  - Answers (question ID + answer)
+- Save data in localStorage as JSON.
+
+---
+
+### Deliverables:
+
+- `LoginForm.tsx`: form to input first name, last name, birthdate
+- `loadQuestions.ts`: helper to load CSV and parse questions by age group
+- `QuestionnaireForm.tsx`: renders questions dynamically based on age
+- `useLocalStorage.ts`: custom hook or logic to persist profile + answers locally
+- `App.tsx`: manages screen flow (Login → Questionnaire → Confirmation)
+
+---
+
+### Tech Stack:
+
+- React + TypeScript (web) OR React Native
+- TailwindCSS (web) or basic styles (RN)
+- LocalStorage (web) or AsyncStorage/SQLite (mobile)
+- PapaParse or similar library for CSV parsing
+
+---
+
+### Assumptions:
+
+- CSV file is bundled in `/public/questions.csv`
+- Use a fixed mapping of age ranges (e.g., 0-6 months, 6-12 months, etc.)
+- Keep the UI clean and mobile-first, but don’t worry about polish
+
+---
+
+Please generate the code for this prototype step, including CSV parsing and local save.
